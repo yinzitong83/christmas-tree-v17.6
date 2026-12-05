@@ -1108,9 +1108,10 @@ async function startHandTracking() {
     return;
   }
   try {
-    const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+    showToast('正在加载手势识别…首次约需 10-30 秒，请对摄像头举手');
+    const vision = await import('https://fastly.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
     const fileset = await vision.FilesetResolver.forVisionTasks(
-      'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+      'https://fastly.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
     );
     const opts = {
       baseOptions: {
